@@ -368,7 +368,7 @@ html[data-theme="light"] .theme-icon-moon { display: none; }
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
 .js .reveal.visible { opacity: 1; transform: none; }
 
-/* ---------- Páginas internas (tesis, aprendé, WACC) ---------- */
+/* ---------- Páginas internas (aprendé, 404) ---------- */
 .page-hero { padding: clamp(2.5rem, 7vw, 4.5rem) 0 clamp(1.5rem, 4vw, 2.5rem); }
 .page-hero h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 800; letter-spacing: -.02em; }
 .page-hero p { color: var(--muted); font-size: 1.08rem; max-width: 65ch; }
@@ -423,31 +423,6 @@ table.data tr:last-child td { border-bottom: 0; }
 .deck-index button { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 8px; padding: .3rem .6rem; font: 500 .8rem/1.2 var(--font); cursor: pointer; }
 .deck-index button.active { border-color: var(--accent); color: var(--text); }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-/* Simulador WACC */
-.sim { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.25rem; align-items: start; }
-.field { display: grid; gap: .35rem; margin-bottom: 1.1rem; }
-.field-head { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
-.field label { font-weight: 600; font-size: .95rem; }
-.field small { color: var(--muted); font-size: .82rem; }
-.field-input { display: flex; gap: .6rem; align-items: center; }
-.field-input input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); }
-.field-input input[type="number"] {
-  width: 6.2rem; padding: .45rem .55rem; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--surface-2); color: var(--text); font: 600 .95rem var(--font); text-align: right;
-}
-.result-big { font-size: clamp(2.6rem, 7vw, 3.6rem); font-weight: 800; letter-spacing: -.03em; color: var(--accent-ink); line-height: 1; }
-.breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1.2rem 0; }
-.breakdown div { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .7rem .8rem; }
-.breakdown span { display: block; color: var(--muted); font-size: .78rem; }
-.breakdown strong { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
-.chart-box svg { width: 100%; height: auto; display: block; }
-.chart-box .axis { stroke: var(--border); }
-.chart-box .lbl { fill: var(--muted); font-size: 11px; font-family: var(--font); }
-.chart-box .line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
-.chart-box .dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
-@media (max-width: 900px) { .sim { grid-template-columns: 1fr; } .breakdown { grid-template-columns: 1fr 1fr 1fr; } }
-@media (max-width: 560px) { .breakdown { grid-template-columns: 1fr 1fr; } .breakdown div:last-child { grid-column: 1 / -1; } }
 
 .side-stack > *, .sim > *, .grid-2 > *, .grid-3 > *, .thesis-grid > *, .contact-grid > *, .about-grid > *, .with-toc > * { min-width: 0; }
 

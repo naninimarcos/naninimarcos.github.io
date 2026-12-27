@@ -1,17 +1,16 @@
 # naninimarcos.github.io
 
-Portfolio personal de **Marcos Nanini**, economista (UNC): regulación, tarifas eléctricas y datos.
+Sitio personal de **Marcos Nanini**, economista especializado en regulación y tarifas energéticas.
 Publicado con GitHub Pages en <https://naninimarcos.github.io/>.
 
 ## Páginas
 
 | Archivo | Qué es |
 | --- | --- |
-| `index.html` | Portfolio: inicio, sobre mí, trayectoria, proyectos, tesis, habilidades, CV y contacto. Links directos: `/#cv`, `/#tesis`, `/#proyectos`, `/#contacto`. |
-| `tesis.html` | Presentación completa de la tesis (diapositivas; link directo a cada una con `#diapositiva-N`). |
-| `aprende.html` | Material educativo de energía y regulación, filminas y cuestionario. |
-| `wacc.html` | Simulador de WACC con gráfico de sensibilidad y CAPM. |
-| `mapa-cba.html` | Mapa Eléctrico Argentina (cooperativas de Córdoba, capas WMS de Nación). |
+| `index.html` | Sitio principal, por vistas: `#inicio` (con el cubo), `#experiencia`, `#tesis` (presentación con gráficos), `#proyectos`, `#servicios`, `#laboratorio` y `#contacto`. |
+| `cv/marcos-nanini-cv.pdf` | CV en PDF (botón «Ver CV»). |
+| `aprende.html` | Material educativo de energía y regulación. |
+| `mapa-cba.html` | Mapa de las cooperativas eléctricas de Córdoba. |
 | `GD.html` | Guía de Generación Distribuida en Córdoba. |
 | `inversiones.html`, `inversiones-portal.html` | Invertir en Córdoba (observatorio personal, en prueba). |
 | `energiaelectricacorrientes.html` | Ficha del régimen eléctrico y tarifario de Corrientes. |
@@ -20,17 +19,20 @@ Publicado con GitHub Pages en <https://naninimarcos.github.io/>.
 ## Estructura
 
 ```
-css/style.css      estilos compartidos (tema oscuro y claro)
-js/main.js         idioma ES/EN, tema, menú del celular, links directos
-img/               foto, íconos (icons.svg), vista previa para redes (og-image.png) y capturas de proyectos
-robots.txt, sitemap.xml
+css/site.css       estilos del sitio principal
+js/site.js         vistas, idioma ES/EN, cubo 3D, presentación de la tesis y gráficos (SVG, sin librerías)
+css/style.css, js/main.js   estilos y comportamiento de aprende.html y 404.html
+img/               foto, íconos (icons.svg), vista previa para redes y capturas de proyectos
+img/logos/         logos de las instituciones (ersep.png, adhoc.png, hins.png, outlier.png)
 ```
+
+Para cambiar un logo basta con dejar el archivo en `img/logos/` con ese nombre: mientras falte, la página muestra un espacio marcado como «logo pendiente».
 
 ## Idiomas
 
-El HTML está escrito en español. La traducción al inglés va al lado, en pares
-`<span data-l="es">…</span><span data-l="en" hidden>…</span>`, y se elige con el botón **EN/ES**
-o con `?lang=en` en la dirección (por ejemplo, <https://naninimarcos.github.io/?lang=en> para mandar a alguien de afuera).
+El HTML está escrito en español con la traducción al lado, en pares
+`<span data-l="es">…</span><span data-l="en" hidden>…</span>`. Se elige con **ES/EN** arriba
+o con `?lang=en` en la dirección (por ejemplo, <https://naninimarcos.github.io/?lang=en>).
 
 ## Cómo trabajar
 
