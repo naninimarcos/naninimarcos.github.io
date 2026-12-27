@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark"
+      data-title-es="Aprendé energía y regulación · Marcos Nanini"
+      data-title-en="Learn energy and regulation (in Spanish) · Marcos Nanini">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aprendé energía y regulación · Marcos Nanini</title>
+  <meta name="description" content="Material educativo sobre el sistema eléctrico, la regulación de servicios públicos, el ERSeP y la estructura de las tarifas en Córdoba, con filminas y un cuestionario. Para estudiantes de Economía de la Regulación.">
+  <link rel="canonical" href="https://naninimarcos.github.io/aprende.html">
+  <meta name="theme-color" content="#0d1016">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://naninimarcos.github.io/aprende.html">
+  <meta property="og:title" content="Aprendé energía y regulación">
+  <meta property="og:description" content="Sistema eléctrico, regulación, ERSeP y tarifas, con filminas y un cuestionario para practicar.">
+  <meta property="og:image" content="https://naninimarcos.github.io/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>(function () { try { var t = localStorage.getItem('mn-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido"><span data-l="es">Saltar al contenido</span><span data-l="en" hidden>Skip to content</span></a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./" aria-label="Marcos Nanini, inicio" data-en-aria-label="Marcos Nanini, home">
+        <span class="brand-mark" aria-hidden="true">MN</span>
+        <span class="brand-name">Marcos Nanini</span>
+      </a>
+      <nav class="site-nav" id="menu" aria-label="Principal" data-en-aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="./#inicio"><span data-l="es">Sobre mí</span><span data-l="en" hidden>About</span></a></li>
+          <li><a href="./#proyectos"><span data-l="es">Proyectos</span><span data-l="en" hidden>Projects</span></a></li>
+          <li><a href="./#tesis"><span data-l="es">Tesis</span><span data-l="en" hidden>Thesis</span></a></li>
+          <li><a class="active" href="aprende.html" aria-current="page"><span data-l="es">Aprendé</span><span data-l="en" hidden>Learn</span></a></li>
+          <li><a href="./#experiencia"><span data-l="es">Experiencia</span><span data-l="en" hidden>Experience</span></a></li>
+          <li><a href="./#contacto"><span data-l="es">Contacto</span><span data-l="en" hidden>Contact</span></a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <button class="lang-btn" type="button" data-lang-btn aria-label="Switch to English">EN</button>
+        <button class="icon-btn" type="button" data-theme-btn aria-label="Cambiar tema claro u oscuro" data-en-aria-label="Toggle light or dark theme">
+          <svg class="theme-icon-moon" aria-hidden="true"><use href="img/icons.svg#i-sun"/></svg>
+          <svg class="theme-icon-sun" aria-hidden="true"><use href="img/icons.svg#i-moon"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" type="button" data-menu-btn aria-controls="menu" aria-expanded="false" aria-label="Abrir menú" data-en-aria-label="Open menu">
+          <svg aria-hidden="true"><use href="img/icons.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-hero">
+      <div class="container">
+        <a class="breadcrumb" href="./#aprende"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#i-back"/></svg><span data-l="es">Volver al inicio</span><span data-l="en" hidden>Back to home</span></a>
+        <span class="eyebrow"><span data-l="es">Para estudiantes</span><span data-l="en" hidden>For students</span></span>
+        <h1><span data-l="es">Aprendé energía y regulación</span><span data-l="en" hidden>Learn energy and regulation</span></h1>
+        <p><span data-l="es">Cómo funciona el sistema eléctrico, por qué se regula, quién regula en Córdoba y cómo se arma una tarifa. Con enfoque docente, pensado para Economía de la Regulación y carreras afines.</span><span data-l="en" hidden>How the power system works, why it is regulated, who regulates in Córdoba and how a tariff is built. This teaching page is written in Spanish.</span></p>
+      </div>
+    </section>
+
+    <div class="container with-toc" style="padding-bottom:4rem" lang="es">
+      <nav class="toc" aria-label="En esta página">
+        <ol>
+          <li><a href="#sistema">1. El sistema eléctrico</a></li>
+          <li><a href="#actores">2. Actores en Córdoba</a></li>
+          <li><a href="#generacion-distribuida">3. Generación distribuida</a></li>
+          <li><a href="#regulacion">4. Por qué regular</a></li>
+          <li><a href="#ersep">5. El ERSeP</a></li>
+          <li><a href="#tarifas">6. Cómo se arma una tarifa</a></li>
+          <li><a href="#costos">7. Costos eficientes</a></li>
+          <li><a href="#filminas">8. Filminas</a></li>
+          <li><a href="#cuestionario">9. Cuestionario</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <section id="sistema">
+          <h2>1. El sistema eléctrico</h2>
+          <p>La energía eléctrica alimenta industrias, hogares y transporte. Llega a los usuarios en tres etapas:</p>
+          <div class="grid-3">
+            <div class="card"><strong>Generación</strong><p class="note">Centrales hidroeléctricas, térmicas o renovables producen la energía y la inyectan a la red de transmisión.</p></div>
+            <div class="card"><strong>Transporte</strong><p class="note">Líneas de alta tensión llevan la energía a grandes distancias, hasta los centros de consumo.</p></div>
+            <div class="card"><strong>Distribución</strong><p class="note">Desde las subestaciones, la energía llega en media y baja tensión a hogares, comercios e industrias.</p></div>
+          </div>
+          <p style="margin-top:1rem">Hoy ese modelo centralizado convive con <strong>recursos distribuidos</strong>: paneles solares, baterías y pequeñas turbinas que permiten a los usuarios generar y consumir su propia energía.</p>
+          <p>El precio de la factura refleja los costos de generación, transporte y distribución, más impuestos y, cuando corresponde, subsidios. Entender esa estructura es clave para discutir eficiencia y sostenibilidad.</p>
+        </section>
+
+        <section id="actores">
+          <h2>2. Actores en Córdoba</h2>
+          <div class="grid-2">
+            <div class="card">
+              <strong>EPEC</strong>
+              <p class="note">La Empresa Provincial de Energía de Córdoba genera, transporta y distribuye electricidad en buena parte de la provincia, y además compra energía en el Mercado Eléctrico Mayorista (MEM).</p>
+            </div>
+            <div class="card">
+              <strong>Cooperativas eléctricas</strong>
+              <p class="note">204 cooperativas distribuyen energía en sus áreas de concesión, sobre todo en localidades pequeñas y zonas rurales, y compran la energía a EPEC.</p>
+              <p class="source" style="margin:0">Dato: ERSeP, jul-2023, en el <a href="mapa-cba.html">Mapa Eléctrico</a>.</p>
+            </div>
+          </div>
+          <p style="margin-top:1rem">En zonas de baja densidad el costo por usuario es más alto: hay líneas más largas, menos usuarios por kilómetro y menor escala.</p>
+          <h3>El proceso tarifario</h3>
+          <ol>
+            <li><strong>Propuesta técnica</strong> de la distribuidora.</li>
+            <li><strong>Audiencia pública</strong>, donde participan usuarios y otros interesados.</li>
+            <li><strong>Aprobación del ERSeP</strong>.</li>
+          </ol>
+          <a class="btn btn-sm" href="mapa-cba.html">Ver las 204 cooperativas en el mapa →</a>
+        </section>
+
+        <section id="generacion-distribuida">
+          <h2>3. Generación distribuida</h2>
+          <p>La generación distribuida convierte al usuario en <strong>usuario-generador</strong>: produce parte de su energía con fuentes renovables, la consume y vuelca el excedente a la red. Un medidor bidireccional registra por separado la energía que toma y la que inyecta.</p>
+          <p>El marco nacional es la <strong>Ley 27.424</strong>, a la que Córdoba adhirió con la <strong>Ley 10.604</strong>. El tratamiento económico de lo inyectado depende del régimen, de la modalidad (individual, comunitaria o virtual) y de la regulación vigente: un kWh inyectado no equivale necesariamente a un kWh descontado.</p>
+          <a class="btn btn-sm" href="GD.html">Ver la guía completa de Generación Distribuida →</a>
+        </section>
+
+        <section id="regulacion">
+          <h2>4. Por qué regular los servicios públicos</h2>
+          <p>La distribución eléctrica es un <strong>monopolio natural</strong>: por los altos costos fijos, es más eficiente que haya una sola red en cada zona. La regulación reemplaza a la competencia donde esta no existe, para reproducir resultados de mercado competitivo bajo supervisión estatal.</p>
+          <h3>Objetivos de la regulación</h3>
+          <ul>
+            <li>Promover la eficiencia en la asignación de recursos y en la producción del servicio.</li>
+            <li>Limitar el poder monopólico de las empresas prestadoras.</li>
+            <li>Corregir externalidades negativas, como la seguridad o el impacto ambiental.</li>
+            <li>Garantizar equidad en el acceso al servicio.</li>
+          </ul>
+          <h3>Dos grandes enfoques</h3>
+          <div class="grid-2">
+            <div class="card"><strong>Costo del servicio (tasa de retorno)</strong><p class="note">El regulador revisa los costos y fija tarifas que los cubren, más una tasa de retorno sobre el capital suficiente para mantener e invertir en los activos. Da certeza a la inversión.</p></div>
+            <div class="card"><strong>Incentivos</strong><p class="note">Price cap, revenue cap, ganancias compartidas y competencia por comparación (yardstick): buscan que la empresa gane si reduce costos.</p></div>
+          </div>
+        </section>
+
+        <section id="ersep">
+          <h2>5. El ERSeP</h2>
+          <p>El Ente Regulador de los Servicios Públicos de la Provincia de Córdoba fue creado por la <strong>Ley 8.835</strong>, conocida como “Carta del Ciudadano”, e inició sus actividades en marzo de 2001. Es un organismo autárquico.</p>
+          <div class="grid-2">
+            <div class="card">
+              <strong>Servicios que regula</strong>
+              <ul class="note">
+                <li>Energía eléctrica: distribución.</li>
+                <li>Agua potable y saneamiento.</li>
+                <li>Transporte interurbano de pasajeros.</li>
+                <li>Red de accesos (peajes provinciales).</li>
+              </ul>
+            </div>
+            <div class="card">
+              <strong>Funciones</strong>
+              <ul class="note">
+                <li>Dicta normas regulatorias y controla su cumplimiento.</li>
+                <li>Resuelve conflictos entre usuarios y prestadoras.</li>
+                <li>Fija indicadores de desempeño y eficiencia.</li>
+                <li>Aprueba las revisiones tarifarias.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="tarifas">
+          <h2>6. Cómo se arma una tarifa</h2>
+          <p>Toda tarifa tiene tres dimensiones: el <strong>nivel</strong> (cubrir los costos eficientes), la <strong>estructura</strong> (cómo se reparte entre cargos y usuarios) y los <strong>ajustes periódicos</strong> (en general, por un índice de inflación).</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Componente</th><th>Qué cubre</th></tr></thead>
+              <tbody>
+                <tr><td>Cargo fijo</td><td>Costos fijos de prestar el servicio, independientes del consumo.</td></tr>
+                <tr><td>Cargo variable</td><td>Costos por cada kWh consumido.</td></tr>
+                <tr><td>Valor Agregado de Distribución (VAD)</td><td>Remuneración de la actividad de distribución: red, operación, comercialización y rentabilidad.</td></tr>
+                <tr><td>Impuestos y tasas</td><td>Tributos nacionales, provinciales y municipales.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Subsidios por nivel de ingresos</h3>
+          <p>Desde 2022, los usuarios residenciales se segmentaron en tres niveles según sus ingresos: <strong>Nivel 1</strong> (mayores ingresos, tarifa plena), <strong>Nivel 2</strong> (menores ingresos, mayor subsidio en el componente energía) y <strong>Nivel 3</strong> (ingresos medios, subsidio parcial). Ese esquema fue reemplazado luego por el régimen de Subsidios Energéticos Focalizados (SEF); para los valores vigentes, consultá la Secretaría de Energía de la Nación.</p>
+          <h3>Tarifas horarias</h3>
+          <p>Cobrar distinto según la hora del consumo (<strong>pico</strong>, <strong>resto</strong> y <strong>valle</strong>) da señales para usar la energía de forma más racional y aplanar los picos de demanda, que son los que más encarecen el sistema.</p>
+        </section>
+
+        <section id="costos">
+          <h2>7. Costos eficientes</h2>
+          <p>Las tarifas deben reflejar solo los <strong>costos eficientes</strong> de prestar el servicio, más un margen razonable de beneficio. Así, los usuarios no pagan las ineficiencias del prestador.</p>
+          <ol>
+            <li>Estudios periódicos de costos.</li>
+            <li>Análisis de las estructuras de gastos de EPEC y las cooperativas.</li>
+            <li>Identificación del costo económico mínimo necesario.</li>
+            <li>Determinación de la tarifa técnica o tarifa de referencia.</li>
+          </ol>
+          <p>Mi <a href="./#tesis">tesis</a> aplica este enfoque con el método de ingresos requeridos.</p>
+        </section>
+
+        <section id="filminas">
+          <h2>8. Filminas</h2>
+          <p>Presentación sobre economía regulatoria y fijación de tarifas: teoría, metodologías de cálculo, tasa de retorno y casos de Argentina.</p>
+          <div class="embed-lazy" id="filminas-box">
+            <div>
+              <p class="note">La presentación se carga desde Google Drive.</p>
+              <div class="btn-row" style="justify-content:center">
+                <button class="btn btn-primary btn-sm" type="button" id="load-filminas">Cargar las filminas</button>
+                <a class="btn btn-sm" href="https://drive.google.com/file/d/1jMT5OJKfIjuOG0JVEsOWloJEO2R2jpCr/view" target="_blank" rel="noopener">Abrir en Drive ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="cuestionario">
+          <h2>9. Cuestionario</h2>
+          <div class="card" id="quiz">
+            <div class="quiz-q" id="quiz-q"></div>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+            <div class="quiz-foot">
+              <span class="note" id="quiz-score"></span>
+              <button class="btn btn-sm" type="button" id="quiz-next">Siguiente pregunta →</button>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2024–<span data-year>2026</span> Marcos Nanini</span>
+      <nav class="footer-links" aria-label="Pie de página" data-en-aria-label="Footer">
+        <a href="./"><span data-l="es">Inicio</span><span data-l="en" hidden>Home</span></a>
+        <a href="./#tesis"><span data-l="es">Tesis</span><span data-l="en" hidden>Thesis</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Filminas: se cargan solo si la persona lo pide */
+      document.getElementById('load-filminas').addEventListener('click', function () {
+        var box = document.getElementById('filminas-box');
+        box.innerHTML = '<iframe src="https://drive.google.com/file/d/1jMT5OJKfIjuOG0JVEsOWloJEO2R2jpCr/preview" title="Filminas de economía regulatoria" allow="autoplay" loading="lazy"></iframe>';
+      });
+
+      /* Cuestionario */
+      var Q = [
+        { q: '¿Cuál es el objetivo principal de la regulación de servicios públicos?', o: ['Maximizar las ganancias de la empresa', 'Equilibrar el bienestar del usuario y la calidad del servicio', 'Minimizar la intervención del Estado', 'Eliminar toda competencia'], c: 1,
+          e: 'La regulación busca resultados parecidos a los de un mercado competitivo: precios razonables y un servicio de calidad.' },
+        { q: '¿Qué significa WACC?', o: ['Costo de capital promedio', 'Costo promedio ponderado de capital', 'Costo de capital ajustado por riesgo', 'Costo de capital de trabajo'], c: 1,
+          e: 'Weighted Average Cost of Capital: pondera el costo del capital propio y el de la deuda (después de impuestos).' },
+        { q: '¿Qué componente NO forma parte típicamente de una tarifa eléctrica?', o: ['Costos de generación', 'Costos de transporte', 'Costos de distribución', 'Gastos de publicidad de la empresa'], c: 3,
+          e: 'La tarifa reconoce los costos eficientes de prestar el servicio: energía, transporte y distribución.' },
+        { q: '¿Cuál es la principal ventaja de la regulación por tasa de retorno?', o: ['Incentiva fuertemente la reducción de costos', 'Da certeza a la inversión', 'Elimina la supervisión regulatoria', 'Maximiza el excedente del consumidor'], c: 1,
+          e: 'Al reconocer los costos más una rentabilidad, da previsibilidad para invertir. Su debilidad es que incentiva poco la eficiencia.' },
+        { q: '¿Para qué sirve una tarifa técnica en las cooperativas eléctricas?', o: ['Para maximizar ganancias', 'Para cubrir costos eficientes y asegurar la sostenibilidad', 'Para competir con otras empresas', 'Para reducir la regulación'], c: 1,
+          e: 'Es la tarifa que cubre los costos eficientes más una rentabilidad razonable, como propone la tesis.' }
+      ];
+      var i = 0, ok = 0, done = 0;
+      var qEl = document.getElementById('quiz-q'), oEl = document.getElementById('quiz-options'),
+          fEl = document.getElementById('quiz-feedback'), sEl = document.getElementById('quiz-score'),
+          nEl = document.getElementById('quiz-next');
+      function render() {
+        var it = Q[i];
+        qEl.textContent = (i + 1) + '. ' + it.q;
+        oEl.innerHTML = ''; fEl.textContent = '';
+        it.o.forEach(function (txt, k) {
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = txt;
+          b.addEventListener('click', function () { answer(k); });
+          oEl.appendChild(b);
+        });
+        sEl.textContent = 'Respuestas correctas: ' + ok + ' de ' + done;
+        nEl.textContent = i === Q.length - 1 ? 'Empezar de nuevo ↺' : 'Siguiente pregunta →';
+      }
+      function answer(k) {
+        var it = Q[i], btns = oEl.querySelectorAll('button');
+        btns.forEach(function (b, j) { b.disabled = true; if (j === it.c) b.classList.add('correct'); });
+        done++;
+        if (k === it.c) { ok++; fEl.textContent = '✔ Correcto. ' + it.e; }
+        else { btns[k].classList.add('wrong'); fEl.textContent = '✘ No es esa. ' + it.e; }
+        sEl.textContent = 'Respuestas correctas: ' + ok + ' de ' + done;
+      }
+      nEl.addEventListener('click', function () {
+        if (i === Q.length - 1) { i = 0; ok = 0; done = 0; } else { i++; }
+        render();
+      });
+      render();
+
+      /* Índice: resaltar la sección visible */
+      var links = document.querySelectorAll('.toc a');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        document.querySelectorAll('.prose > section').forEach(function (s) { obs.observe(s); });
+      }
+    })();
+  </script>
+</body>
+</html>
