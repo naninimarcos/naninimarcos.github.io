@@ -213,8 +213,8 @@ body.locked{overflow:hidden}
 .pvmtleg{margin:7px 0 2px}
 .pvmtleg-t{font-size:10px;font-weight:700;color:var(--mut);margin-bottom:3px}
 .pvmtleg img{max-width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px;display:block}
-</style></head><body class="locked">
-<div id="gate">
+</style></head><body>
+<div id="gate" class="hide">
  <div class="gbox" id="gbox">
   <div class="glogo">⚡</div>
   <h2>Mapa Eléctrico Argentina</h2>
@@ -995,6 +995,8 @@ Los cortes siguen líneas radiales, no los bordes exactos de concesión; 19 coop
   setTimeout(function(){window.dispatchEvent(new Event('resize'));},550);
  }
  btn.addEventListener('click',enter);
+ // La portada no pide nada: se abre el mapa directamente.
+ enter();
 })();
 </script>
 <div class="mobbar" id="mobbar"><button type="button" data-scroll="map">🗺️ Mapa</button><button type="button" data-scroll="info">📊 Datos</button><button type="button" data-scroll="aside">☰ Filtros</button></div>

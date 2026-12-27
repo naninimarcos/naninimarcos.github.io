@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark"
+      data-title-es="Simulador de WACC · costo promedio ponderado de capital · Marcos Nanini"
+      data-title-en="WACC simulator · weighted average cost of capital · Marcos Nanini">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de WACC · costo promedio ponderado de capital · Marcos Nanini</title>
+  <meta name="description" content="Simulador interactivo del WACC (costo promedio ponderado de capital) con gráfico de sensibilidad y cálculo del costo del capital propio por CAPM. Pensado para estudiantes de Economía de la Regulación.">
+  <link rel="canonical" href="https://naninimarcos.github.io/wacc.html">
+  <meta name="theme-color" content="#0d1016">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://naninimarcos.github.io/wacc.html">
+  <meta property="og:title" content="Simulador de WACC">
+  <meta property="og:description" content="Calculá el costo promedio ponderado de capital y mirá cómo cambia con el endeudamiento.">
+  <meta property="og:image" content="https://naninimarcos.github.io/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>(function () { try { var t = localStorage.getItem('mn-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido"><span data-l="es">Saltar al contenido</span><span data-l="en" hidden>Skip to content</span></a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./" aria-label="Marcos Nanini, inicio" data-en-aria-label="Marcos Nanini, home">
+        <span class="brand-mark" aria-hidden="true">MN</span>
+        <span class="brand-name">Marcos Nanini</span>
+      </a>
+      <nav class="site-nav" id="menu" aria-label="Principal" data-en-aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="./#sobre-mi"><span data-l="es">Sobre mí</span><span data-l="en" hidden>About</span></a></li>
+          <li><a href="./#proyectos"><span data-l="es">Proyectos</span><span data-l="en" hidden>Projects</span></a></li>
+          <li><a href="tesis.html"><span data-l="es">Tesis</span><span data-l="en" hidden>Thesis</span></a></li>
+          <li><a href="aprende.html"><span data-l="es">Aprendé</span><span data-l="en" hidden>Learn</span></a></li>
+          <li><a href="./#cv">CV</a></li>
+          <li><a href="./#contacto"><span data-l="es">Contacto</span><span data-l="en" hidden>Contact</span></a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <button class="lang-btn" type="button" data-lang-btn aria-label="Switch to English">EN</button>
+        <button class="icon-btn" type="button" data-theme-btn aria-label="Cambiar tema claro u oscuro" data-en-aria-label="Toggle light or dark theme">
+          <svg class="theme-icon-moon" aria-hidden="true"><use href="img/icons.svg#i-sun"/></svg>
+          <svg class="theme-icon-sun" aria-hidden="true"><use href="img/icons.svg#i-moon"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" type="button" data-menu-btn aria-controls="menu" aria-expanded="false" aria-label="Abrir menú" data-en-aria-label="Open menu">
+          <svg aria-hidden="true"><use href="img/icons.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-hero">
+      <div class="container">
+        <a class="breadcrumb" href="aprende.html"><svg width="16" height="16" aria-hidden="true"><use href="img/icons.svg#i-back"/></svg><span data-l="es">Aprendé regulación y energía</span><span data-l="en" hidden>Learn regulation and energy</span></a>
+        <span class="eyebrow"><span data-l="es">Herramienta educativa</span><span data-l="en" hidden>Teaching tool</span></span>
+        <h1><span data-l="es">Simulador de WACC</span><span data-l="en" hidden>WACC simulator</span></h1>
+        <p><span data-l="es">En la regulación por costo del servicio, el WACC es la tasa de retorno del capital que se reconoce a la empresa en la tarifa: la rentabilidad mínima que necesita para retribuir a acreedores y accionistas.</span><span data-l="en" hidden>Under cost-of-service regulation, the WACC is the rate of return on capital recognized in the tariff: the minimum return the company needs to pay its lenders and shareholders.</span></p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:3rem">
+      <div class="sim">
+        <form class="card" id="wacc-form" onsubmit="return false" aria-labelledby="titulo-params">
+          <h2 id="titulo-params" style="font-size:1.15rem"><span data-l="es">Parámetros</span><span data-l="en" hidden>Inputs</span></h2>
+
+          <div class="field">
+            <div class="field-head"><label for="ke"><span data-l="es">Costo del capital propio (k<sub>e</sub>)</span><span data-l="en" hidden>Cost of equity (k<sub>e</sub>)</span></label><small>%</small></div>
+            <div class="field-input"><input type="range" id="ke-r" min="0" max="40" step="0.1" value="12" aria-label="k_e"><input type="number" id="ke" min="0" max="40" step="0.1" value="12"></div>
+            <small><span data-l="es">Rendimiento que exigen los accionistas.</span><span data-l="en" hidden>Return required by shareholders.</span></small>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="kd"><span data-l="es">Costo de la deuda (k<sub>d</sub>)</span><span data-l="en" hidden>Cost of debt (k<sub>d</sub>)</span></label><small>%</small></div>
+            <div class="field-input"><input type="range" id="kd-r" min="0" max="30" step="0.1" value="8" aria-label="k_d"><input type="number" id="kd" min="0" max="30" step="0.1" value="8"></div>
+            <small><span data-l="es">Tasa de interés de la financiación con deuda.</span><span data-l="en" hidden>Interest rate on debt financing.</span></small>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="dv"><span data-l="es">Deuda sobre capital total (D / V)</span><span data-l="en" hidden>Debt to total capital (D / V)</span></label><small>%</small></div>
+            <div class="field-input"><input type="range" id="dv-r" min="0" max="90" step="0.5" value="37.5" aria-label="D/V"><input type="number" id="dv" min="0" max="90" step="0.5" value="37.5"></div>
+            <small><span data-l="es">Equivale a una relación deuda / patrimonio (D / E) de</span><span data-l="en" hidden>Equivalent to a debt-to-equity ratio (D / E) of</span> <strong id="de-out">0,60</strong>.</small>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="t"><span data-l="es">Tasa del impuesto a las ganancias (T)</span><span data-l="en" hidden>Corporate income tax rate (T)</span></label><small>%</small></div>
+            <div class="field-input"><input type="range" id="t-r" min="0" max="50" step="0.5" value="35" aria-label="T"><input type="number" id="t" min="0" max="50" step="0.5" value="35"></div>
+            <small><span data-l="es">Los intereses son deducibles: la deuda cuesta k<sub>d</sub> × (1 − T).</span><span data-l="en" hidden>Interest is tax-deductible: debt costs k<sub>d</sub> × (1 − T).</span></small>
+          </div>
+
+          <details style="margin-top:.5rem">
+            <summary style="cursor:pointer;font-weight:600"><span data-l="es">Calcular k<sub>e</sub> con el CAPM</span><span data-l="en" hidden>Estimate k<sub>e</sub> with the CAPM</span></summary>
+            <p class="note" style="margin-top:.6rem"><span data-l="es">k<sub>e</sub> = tasa libre de riesgo + β × prima de mercado + riesgo país. Los valores iniciales son solo de ejemplo.</span><span data-l="en" hidden>k<sub>e</sub> = risk-free rate + β × market premium + country risk. The starting values are only examples.</span></p>
+            <div class="grid-2" style="gap:.6rem">
+              <label class="field"><span><span data-l="es">Tasa libre de riesgo (%)</span><span data-l="en" hidden>Risk-free rate (%)</span></span><input class="field-input-n" type="number" id="rf" value="4" step="0.1"></label>
+              <label class="field"><span>Beta (β)</span><input class="field-input-n" type="number" id="beta" value="0.8" step="0.05"></label>
+              <label class="field"><span><span data-l="es">Prima de mercado (%)</span><span data-l="en" hidden>Market premium (%)</span></span><input class="field-input-n" type="number" id="mrp" value="6" step="0.1"></label>
+              <label class="field"><span><span data-l="es">Riesgo país (%)</span><span data-l="en" hidden>Country risk (%)</span></span><input class="field-input-n" type="number" id="crp" value="3" step="0.1"></label>
+            </div>
+            <p style="margin:.2rem 0 .8rem"><span data-l="es">k<sub>e</sub> por CAPM:</span><span data-l="en" hidden>CAPM k<sub>e</sub>:</span> <strong id="capm-out">—</strong></p>
+            <button class="btn btn-sm" type="button" id="use-capm"><span data-l="es">Usar este k<sub>e</sub></span><span data-l="en" hidden>Use this k<sub>e</sub></span></button>
+          </details>
+        </form>
+
+        <div class="side-stack">
+          <div class="card" aria-live="polite">
+            <span class="eyebrow">WACC</span>
+            <div class="result-big" id="wacc-out">—</div>
+            <div class="breakdown">
+              <div><span data-l="es">Peso del patrimonio (E/V)</span><span data-l="en" hidden>Equity weight (E/V)</span><strong id="we-out">—</strong></div>
+              <div><span data-l="es">Peso de la deuda (D/V)</span><span data-l="en" hidden>Debt weight (D/V)</span><strong id="wd-out">—</strong></div>
+              <div><span data-l="es">Deuda después de impuestos</span><span data-l="en" hidden>After-tax cost of debt</span><strong id="kdt-out">—</strong></div>
+            </div>
+            <div class="formula" id="formula-out">WACC = (E/V × k<sub>e</sub>) + (D/V × k<sub>d</sub> × (1 − T))</div>
+          </div>
+          <div class="card chart-box">
+            <h2 style="font-size:1rem"><span data-l="es">Cómo cambia el WACC con el endeudamiento</span><span data-l="en" hidden>How the WACC changes with leverage</span></h2>
+            <p class="note"><span data-l="es">Con k<sub>e</sub> y k<sub>d</sub> fijos. En la práctica, k<sub>e</sub> también sube cuando aumenta la deuda, porque el accionista asume más riesgo.</span><span data-l="en" hidden>Holding k<sub>e</sub> and k<sub>d</sub> fixed. In practice k<sub>e</sub> also rises with leverage, because shareholders bear more risk.</span></p>
+            <svg id="chart" viewBox="0 0 520 260" role="img" aria-label="Gráfico del WACC según la proporción de deuda" data-en-aria-label="Chart of WACC by debt share"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-top:2.5rem">
+        <h2><span data-l="es">Cómo se usa en una tarifa</span><span data-l="en" hidden>How it is used in a tariff</span></h2>
+        <p data-l="es">En el método de ingresos requeridos, la rentabilidad que se reconoce es la base de capital regulada multiplicada por el WACC (B × WACC). Por eso, pequeñas diferencias en el WACC mueven la tarifa: en mi <a href="tesis.html">tesis</a>, incorporar el WACC explica buena parte del mayor peso de las amortizaciones frente a la metodología vigente.</p>
+        <p data-l="en" hidden>In the revenue requirement method, the recognized return is the regulated asset base multiplied by the WACC (B × WACC). Small differences in the WACC therefore move the tariff: in my <a href="tesis.html">thesis</a>, adding the WACC explains much of the higher weight of depreciation compared with the current methodology.</p>
+        <p class="source"><span data-l="es">Herramienta educativa. Los valores iniciales son ilustrativos y no representan ninguna tasa regulatoria vigente.</span><span data-l="en" hidden>Teaching tool. Starting values are illustrative and do not represent any regulatory rate in force.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2024–<span data-year>2026</span> Marcos Nanini</span>
+      <nav class="footer-links" aria-label="Pie de página" data-en-aria-label="Footer">
+        <a href="./"><span data-l="es">Inicio</span><span data-l="en" hidden>Home</span></a>
+        <a href="aprende.html"><span data-l="es">Aprendé</span><span data-l="en" hidden>Learn</span></a>
+        <a href="tesis.html"><span data-l="es">Tesis</span><span data-l="en" hidden>Thesis</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <style>
+    .field-input-n { width: 100%; padding: .45rem .55rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: 600 .95rem var(--font); }
+    details .field { margin-bottom: .4rem; font-size: .88rem; }
+  </style>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var pairs = ['ke', 'kd', 'dv', 't'];
+      function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? 0 : n; }
+      function fmt(n, d) {
+        var lang = (window.MN && window.MN.lang) ? window.MN.lang() : 'es';
+        return n.toLocaleString(lang === 'en' ? 'en-US' : 'es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+      function wacc(ke, kd, dv, t) { return (1 - dv) * ke + dv * kd * (1 - t); }
+
+      function draw(ke, kd, dv, t) {
+        var svg = $('chart'), W = 520, H = 260, L = 44, R = 14, T = 14, B = 34;
+        var xs = [], ys = [];
+        for (var i = 0; i <= 90; i += 2) { xs.push(i); ys.push(wacc(ke, kd, i / 100, t) * 100); }
+        var ymax = Math.max(4, Math.ceil(Math.max.apply(null, ys.concat([ke * 100])) * 1.1 / 4) * 4), ymin = 0;
+        var x = function (v) { return L + (v / 90) * (W - L - R); };
+        var y = function (v) { return T + (1 - (v - ymin) / (ymax - ymin)) * (H - T - B); };
+        var g = '';
+        for (var k = 0; k <= 4; k++) {
+          var val = ymin + (ymax - ymin) * k / 4, yy = y(val);
+          g += '<line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke-dasharray="3 4"/>';
+          g += '<text class="lbl" x="' + (L - 8) + '" y="' + (yy + 4) + '" text-anchor="end">' + fmt(val, 0) + '%</text>';
+        }
+        [0, 30, 60, 90].forEach(function (v) { g += '<text class="lbl" x="' + x(v) + '" y="' + (H - 12) + '" text-anchor="middle">' + v + '%</text>'; });
+        g += '<text class="lbl" x="' + (W - R) + '" y="' + (H - 0) + '" text-anchor="end">D / V</text>';
+        var d = xs.map(function (v, i) { return (i ? 'L' : 'M') + x(v).toFixed(1) + ' ' + y(ys[i]).toFixed(1); }).join(' ');
+        g += '<path class="line" d="' + d + '"/>';
+        var cx = x(Math.min(dv * 100, 90)), cy = y(wacc(ke, kd, dv, t) * 100);
+        g += '<line class="axis" x1="' + cx + '" x2="' + cx + '" y1="' + T + '" y2="' + (H - B) + '"/>';
+        g += '<circle class="dot" cx="' + cx + '" cy="' + cy + '" r="6"/>';
+        svg.innerHTML = g;
+      }
+
+      function update() {
+        var ke = num($('ke').value) / 100, kd = num($('kd').value) / 100, dv = Math.min(num($('dv').value), 99) / 100, t = num($('t').value) / 100;
+        var w = wacc(ke, kd, dv, t);
+        $('wacc-out').textContent = fmt(w * 100, 2) + '%';
+        $('we-out').textContent = fmt((1 - dv) * 100, 1) + '%';
+        $('wd-out').textContent = fmt(dv * 100, 1) + '%';
+        $('kdt-out').textContent = fmt(kd * (1 - t) * 100, 2) + '%';
+        $('de-out').textContent = dv < 1 ? fmt(dv / (1 - dv), 2) : '∞';
+        $('formula-out').innerHTML = 'WACC = ' + fmt((1 - dv) * 100, 1) + '% × ' + fmt(ke * 100, 1) + '% + ' + fmt(dv * 100, 1) + '% × ' + fmt(kd * 100, 1) + '% × (1 − ' + fmt(t * 100, 1) + '%) = <strong>' + fmt(w * 100, 2) + '%</strong>';
+        var capm = num($('rf').value) + num($('beta').value) * num($('mrp').value) + num($('crp').value);
+        $('capm-out').textContent = fmt(capm, 2) + '%';
+        draw(ke, kd, dv, t);
+      }
+
+      pairs.forEach(function (id) {
+        var n = $(id), r = $(id + '-r');
+        r.addEventListener('input', function () { n.value = r.value; update(); });
+        n.addEventListener('input', function () { r.value = n.value; update(); });
+      });
+      ['rf', 'beta', 'mrp', 'crp'].forEach(function (id) { $(id).addEventListener('input', update); });
+      $('use-capm').addEventListener('click', function () {
+        var v = (num($('rf').value) + num($('beta').value) * num($('mrp').value) + num($('crp').value)).toFixed(1);
+        $('ke').value = v; $('ke-r').value = v; update();
+      });
+      document.addEventListener('langchange', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
